@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "id": "pdsoft-telegram-invite-20261127",
+  "text": "تازه‌ترین اخبار فناوری، ترفندهای کاربردی و برنامه‌های اختصاصی را در کانال PDSoft دنبال کنید.",
+  "href": "https://t.me/PDSoft_Official",
+  "actionLabel": "دیدن کانال در تلگرام",
+  "dismissLabel": "ورود به برنامه",
+  "repeatMode": "actions",
+  "triggers": {
+    "onOpen": true,
+    "onReconnect": true
+  }
+}

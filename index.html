@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="night">
+<html lang="fa" dir="rtl" data-theme="night" data-metro-build="tehran-metro-1.0-pwa-10">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -833,13 +833,159 @@
       #map-top-controls, #map-bottom-controls, #sheet-backdrop, #map-tap-bubble { transition: none !important; }
     }
   </style>
+<link rel="icon" href="data:image/png;base64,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">
+
+<meta name="theme-color" content="#102a43">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+
+<meta name="robots" content="noindex, nofollow"><style>
+.metro-invite {
+  --invite-text: #f6f9fe;
+  --invite-border: #426781;
+  --invite-surface: #122739;
+  --invite-secondary: #d2e5f0;
+  --invite-primary: #90dcfb;
+  --invite-action: #0f3046;
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(calc(100vw - 28px), 420px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--invite-border);
+  border-radius: 28px;
+  background: var(--invite-surface);
+  color: var(--invite-text);
+  box-shadow: 0 24px 80px #0715238a;
+  text-align: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+html[data-theme="day"] .metro-invite {
+  --invite-text: #172b43;
+  --invite-border: #b1cada;
+  --invite-surface: #f7fbfd;
+  --invite-secondary: #25435b;
+  --invite-primary: #156485;
+  --invite-action: #ffffff;
+}
+.metro-invite::backdrop { background: #06142695; }
+.metro-invite-inner { padding: clamp(17px, 4.2vw, 26px); }
+.metro-invite #metro-invite-message { margin: 0 0 clamp(18px, 5vw, 24px); font-size: clamp(.875rem, 3.7vw, .975rem); font-weight: 700; line-height: 1.8; text-wrap: balance; }
+.metro-invite-last { white-space: nowrap; }
+.metro-invite-actions { display: grid; gap: 15px; }
+.metro-invite-actions :is(a,button) {
+  display: grid;
+  min-height: 48px;
+  place-items: center;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font: inherit;
+  font-size: clamp(.875rem, 3.9vw, .95rem);
+  font-weight: 760;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+}
+.metro-invite-actions a { background: var(--invite-primary); color: var(--invite-action); }
+.metro-invite-actions button { background: transparent; color: var(--invite-secondary); }
+.metro-invite-actions :focus-visible { outline: 2px solid var(--invite-primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .metro-invite[open] { animation: metro-invite-enter 230ms cubic-bezier(.22,.72,.32,1) both; }
+  .metro-invite[open]::backdrop { animation: metro-invite-scrim-in 230ms ease-out both; }
+  .metro-invite[open].is-leaving { animation: metro-invite-leave 150ms cubic-bezier(.4,0,1,1) both; }
+  .metro-invite[open].is-leaving::backdrop { animation: metro-invite-scrim-out 150ms ease-in both; }
+  @keyframes metro-invite-enter { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+  @keyframes metro-invite-leave { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.98); } }
+  @keyframes metro-invite-scrim-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes metro-invite-scrim-out { from { opacity: 1; } to { opacity: 0; } }
+}
+@media (min-width: 350px) and (max-width: 385px) {
+  .metro-invite { width: calc(100vw - 20px); }
+  .metro-invite-inner { padding-inline: 9px; }
+}
+
+.metro-invite-opt-out:not([hidden]) { display:flex; align-items:center; justify-content:center; gap:8px; margin:0 0 14px; color:var(--invite-secondary); }
+.metro-invite-opt-out input { width:19px; height:19px; accent-color:var(--invite-primary); }
+</style>
+<style>
+#btn-metro-route-guide { width:100%; min-height:46px; display:flex; align-items:center; justify-content:center; padding:8px 14px; gap:9px; color:var(--text-main); background:var(--glass-card); border:1px solid var(--glass-border); border-radius:16px; font:inherit; font-size:14px; font-weight:740; cursor:pointer; }
+#btn-metro-route-guide:hover {background:var(--glass-card-hover);}
+#btn-metro-route-guide:focus-visible,.metro-guide-back:focus-visible,.metro-guide-detail summary:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+.metro-guide { --guide-base:#0b1420; --guide-header:rgba(24,41,60,.86); --guide-card:rgba(29,46,65,.8); --guide-ink:#f3f8fd; --guide-muted:#c1d3e2; --guide-stroke:#526d86; --guide-rule:#425c74; --guide-name:#e4d4ff; --guide-name-bg:#403457; box-sizing:border-box; position:fixed; inset:0; margin:0; width:100%; max-width:none; height:100%; max-height:none; border:0; padding:0; background:var(--guide-base); color:var(--guide-ink); overflow:hidden; }
+html[data-theme="day"] .metro-guide { --guide-base:#e9f0f5; --guide-header:rgba(246,252,255,.89); --guide-card:rgba(255,255,255,.82); --guide-ink:#142941; --guide-muted:#354e65; --guide-stroke:#9fb6c9; --guide-rule:#8da6bb; --guide-name:#503185; --guide-name-bg:#eadef9; }
+.metro-guide::backdrop { background:var(--guide-base); }
+.metro-guide-scroll { position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; }
+.metro-guide-wrap { width:min(100%, 660px); margin-inline:auto; padding:0 clamp(12px,4vw,28px) max(28px,env(safe-area-inset-bottom)); }
+.metro-guide-header { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; column-gap:8px; align-items:start; padding-block:max(10px,env(safe-area-inset-top)) 13px; }
+.metro-guide-back { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--guide-stroke); border-radius:14px; color:var(--guide-ink); background:var(--guide-header); cursor:pointer; }
+.metro-guide-back svg { width:20px;height:20px; }
+.metro-guide-summary { display:grid; min-width:0; gap:5px; text-align:center; }
+.metro-guide-endpoints { font-size:clamp(1.05rem,5.1vw,1.625rem); line-height:1.44; margin:calc(22px - .72em) 0 0; font-weight:850; text-wrap:balance; overflow-wrap:anywhere; }
+.metro-guide-total { color:var(--guide-muted); font-size:clamp(.875rem,4vw,1.05rem); font-weight:750; text-wrap:balance; }
+.metro-guide-timeline { list-style:none; display:grid; gap:12px; padding:0; }
+.metro-guide-row { position:relative; display:grid; grid-template-columns:clamp(32px,10vw,40px) minmax(0,1fr); align-items:start; gap:clamp(6px,2vw,8px); }
+.metro-guide-row:not(:last-child)::after { content:""; position:absolute; inset-inline-start:calc(clamp(32px,10vw,40px) / 2 - 1px); top:38px; bottom:-16px; width:2px; background:var(--guide-rule); }
+.metro-guide-number { position:relative; z-index:1; margin-top:12px; margin-inline:auto; width:clamp(30px,8.7vw,34px); height:clamp(30px,8.7vw,34px); display:grid; place-items:center; border:2px solid var(--line-ink); border-radius:50%; font-weight:800; font-size:15px; color:var(--guide-ink); background:var(--guide-header); }
+.metro-guide-card { min-width:0; padding:clamp(10px,3.4vw,13px) clamp(10px,3.85vw,15px); border:1px solid var(--guide-stroke); border-radius:19px; background:linear-gradient(146deg,var(--guide-card),var(--guide-header)); box-shadow:inset 0 1px 0 #ffffff30,0 7px 24px #0002; }
+.metro-guide-chips { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:7px; margin:0 0 8px; }
+.metro-guide-chip { display:inline-flex; gap:6px; align-items:center; font-size:13px; padding:3px 8px; border:1px solid var(--guide-stroke); border-radius:9px; }
+.metro-guide-color { display:inline-block; width:10px; height:10px; border-radius:50%; }
+.metro-guide-arrow { color:var(--guide-muted); }
+.metro-guide-detail { margin-top:4px; color:var(--guide-muted); }
+.metro-guide-detail summary { display:list-item; min-height:44px; padding-block:10px; font-size:13px; cursor:pointer; }
+.metro-guide-stations { padding-inline-start:22px; padding-bottom:6px; font-size:14px; line-height:1.85; }
+
+.metro-guide-sentence { color:var(--guide-ink); font-size:clamp(.875rem,4vw,1.125rem); line-height:1.9; text-align:start; text-wrap:balance; overflow-wrap:anywhere; }
+.metro-guide-sentence + .metro-guide-sentence { margin-block-start:4px; }
+.metro-guide-sentence.is-long { font-size:clamp(.875rem,3.85vw,1rem); }
+@media (max-width:360px) {
+  .metro-guide-wrap { padding-inline:10px; }
+  .metro-guide-row { grid-template-columns:30px minmax(0,1fr); gap:6px; }
+  .metro-guide-row:not(:last-child)::after { inset-inline-start:14px; }
+  .metro-guide-card { padding-inline:10px; }
+}
+#pane-route .seg-btn { min-width:0; min-height:36px; font-size:clamp(.6875rem,3.25vw,.8125rem); padding-inline:3px; white-space:nowrap; }
+#pane-route .route-search-field { font-size:clamp(.75rem,3.4vw,.875rem); text-overflow:ellipsis; }
+#pane-route .metro-route-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+#pane-route .metro-route-stats .glass-subcard { align-items:center; padding:10px 3px; white-space:nowrap; font-size:clamp(.625rem,2.9vw,.75rem); color:var(--text-sub); }
+#pane-route .metro-route-stats .tnum { color:var(--text-main); font-size:clamp(.75rem,3.75vw,.9375rem); }
+.metro-route-actions { display:flex; gap:6px; align-items:stretch; }
+.metro-route-actions .metro-route-arrival { flex:1; min-width:0; flex-direction:row; justify-content:space-between; align-items:center; gap:6px; padding:10px clamp(7px,2.3vw,12px); font-size:clamp(.6875rem,3.15vw,.8125rem); white-space:nowrap; }
+#pane-route #btn-save-fav-route { min-height:44px; padding-inline:12px; gap:4px; white-space:nowrap; font-size:clamp(.6875rem,3.25vw,.8125rem); }
+#btn-metro-route-guide { font-size:clamp(.75rem,3.6vw,.875rem); white-space:nowrap; }
+.metro-guide-detail summary, .metro-guide-chip { font-size:clamp(.75rem,3.45vw,.8125rem); white-space:nowrap; }
+@media (max-width:370px) {
+  .metro-guide-header { column-gap:6px; }
+  .metro-route-actions { gap:4px; }
+  .metro-route-actions .metro-route-arrival { gap:4px; padding:8px 6px; font-size:clamp(.65rem,3.15vw,.75rem); }
+  #pane-route #btn-save-fav-route { min-height:44px; padding-inline:6px; gap:3px; }
+}
+.metro-guide-name { color:var(--guide-name); background:var(--guide-name-bg); padding:.07em .24em; border-radius:.31em; box-decoration-break:clone; -webkit-box-decoration-break:clone; font-weight:800; }
+
+@supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .metro-guide-detail { interpolate-size: allow-keywords; }
+    .metro-guide-detail::details-content {
+      block-size:0; overflow:clip;
+      transition:block-size 240ms cubic-bezier(.25,.72,.35,1), content-visibility 240ms allow-discrete;
+    }
+    .metro-guide-detail[open]::details-content { block-size:auto; }
+  }
+}
+
+</style>
 <link rel="icon" href="./icon-v3-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#102a43">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="./icon-v3-192.png">
-<script defer src="./pwa.js"></script>
+<script defer src="./pwa.js?v=tehran-metro-1.0-pwa-10"></script>
 </head>
 <body>
 
@@ -2264,57 +2410,39 @@
       const etaStr = fmtHM(Math.floor((STATE.secondsOfDay + res.totalMin * 60) / 60));
       const routeSaved = isFavRoute(STATE.originId, STATE.destId);
 
-      const legsHtml = res.legs.map((leg, i) => {
-        const meta = LINES_META[leg.line];
-        const fromFa = METRO_DATA.stations[leg.from].fa;
-        const toFaName = METRO_DATA.stations[leg.to].fa;
-        const transferNext = i < res.legs.length - 1
-          ? `<div style="font-size:11.5px; color:#FFD60A; padding:5px 10px; border-radius:10px; background:rgba(255,214,10,0.12);">🔄 تعویض خط در <strong>${toFaName}</strong> به ${LINES_META[res.legs[i+1].line].name}</div>`
-          : '';
-        return `
-          <div class="glass-subcard" style="border-right: 4px solid ${meta.color};">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="vf-bold" style="font-size:12.5px;">${meta.name} (به سمت ${leg.termFa})</span>
-              <span class="tnum" style="font-size:11.5px; color:var(--text-sub);">${toFa(leg.stops.length - 1)} ایستگاه</span>
-            </div>
-            <div style="font-size:12px; color:var(--text-sub);">از <strong style="color:var(--text-main);">${fromFa}</strong> تا <strong style="color:var(--text-main);">${toFaName}</strong></div>
-          </div>
-          ${transferNext}
-        `;
-      }).join('');
-
       out.classList.remove('route-fade-enter');
       void out.offsetWidth;
       out.classList.add('route-fade-enter');
 
       out.innerHTML = `
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
-          <div class="glass-subcard" style="align-items:center; padding:10px 6px;">
-            <span class="vf-bold tnum" style="font-size:15px;">${toFa(res.totalMin)} دقیقه</span>
-            <span style="font-size:10.5px; color:var(--text-sub);">زمان تخمینی سفر</span>
+        <div class="metro-route-stats">
+          <div class="glass-subcard">
+            <span class="vf-bold tnum">${toFa(res.totalMin)} دقیقه</span>
+            <span>زمان تخمینی سفر</span>
           </div>
-          <div class="glass-subcard" style="align-items:center; padding:10px 6px;">
-            <span class="vf-bold tnum" style="font-size:15px;">${toFa(res.totalStops)} ایستگاه</span>
-            <span style="font-size:10.5px; color:var(--text-sub);">${res.transfers ? toFa(res.transfers) + ' تعویض' : 'مستقیم'}</span>
+          <div class="glass-subcard">
+            <span class="vf-bold tnum">${toFa(res.totalStops)} ایستگاه</span>
+            <span>${res.transfers ? toFa(res.transfers) + ' تعویض' : 'مستقیم'}</span>
           </div>
-          <div class="glass-subcard" style="align-items:center; padding:10px 6px;">
-            <span class="vf-bold tnum" style="font-size:15px; color:var(--emerald);">${etaStr}</span>
-            <span style="font-size:10.5px; color:var(--text-sub);">رسیدن تخمینی</span>
+          <div class="glass-subcard">
+            <span class="vf-bold tnum" style="color:var(--emerald);">${etaStr}</span>
+            <span>رسیدن تخمینی</span>
           </div>
         </div>
-        <div style="display:flex; gap:6px;">
-          <div class="glass-subcard" style="flex:1; flex-direction:row; justify-content:space-between; align-items:center; font-size:12px; padding:10px 12px;">
-            <span style="color:var(--text-sub);">قطار بعدی در مدل:</span>
-            <span class="vf-bold tnum" style="color:var(--emerald);" data-route-countdown="1">${res.noService ? 'پایان سرویسِ مدل' : `${toFa(pad2(wm))}:${toFa(pad2(ws))} دیگر`}</span>
+        <div class="metro-route-actions">
+          <div class="glass-subcard metro-route-arrival">
+            <span style="color:var(--text-sub);">زمان رسیدن قطار بعدی</span>
+            <span class="vf-bold tnum" style="color:var(--emerald);" data-route-countdown="1">${res.noService ? 'زمانی در دسترس نیست' : `حدود ${toFa(pad2(wm))}:${toFa(pad2(ws))} دیگر`}</span>
           </div>
-          <button type="button" id="btn-save-fav-route" class="pill-action vf-bold" style="height:auto; padding:0 12px; color:${routeSaved ? 'var(--gold)' : 'var(--text-main)'};">
+          <button type="button" id="btn-save-fav-route" class="pill-action vf-bold" style="height:auto; color:${routeSaved ? 'var(--gold)' : 'var(--text-main)'};">
             <span>${routeSaved ? '⭐' : '☆'}</span>
             <span>${routeSaved ? 'مسیر دلخواه' : 'ذخیره مسیر'}</span>
           </button>
         </div>
-        ${legsHtml}
+        <button type="button" id="btn-metro-route-guide">راهنمای رسیدن به مقصد</button>
       `;
 
+      document.getElementById('btn-metro-route-guide').onclick = () => window.metroOpenRouteGuide?.(STATE.currentRoute, METRO_DATA.stations, LINES_META, toFa);
       const saveRtBtn = document.getElementById('btn-save-fav-route');
       if (saveRtBtn) {
         saveRtBtn.onclick = () => toggleFavRoute(STATE.originId, STATE.destId);
@@ -2615,7 +2743,7 @@
         const first = STATE.currentRoute.legs[0];
         const next = getUpcomingArrivals(STATE.originId, first.line, first.dir, STATE.secondsOfDay, STATE.dayType)[0];
         const countdown = document.querySelector('[data-route-countdown]');
-        if (countdown) countdown.textContent = arrivalLabel(next);
+        if (countdown) countdown.textContent = !next ? 'زمانی در دسترس نیست' : (next.isDwelling ? 'توقف تخمینی' : `حدود ${arrivalLabel(next)} دیگر`);
       }
 
       if (STATE.activeSheetPane === 'favs') {
@@ -2804,5 +2932,181 @@
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
+<dialog class="metro-invite" id="metro-channel-invite" aria-labelledby="metro-invite-message" dir="rtl" lang="fa">
+  <div class="metro-invite-inner">
+    <p id="metro-invite-message">تازه‌ترین اخبار فناوری، ترفندهای کاربردی و برنامه‌های اختصاصی را در کانال <bdi dir="ltr">PDSoft</bdi> <span class="metro-invite-last">دنبال کنید.</span></p>
+    <label id="metro-invite-opt-out" class="metro-invite-opt-out" hidden><input type="checkbox"><span>دیگر نمایش نده</span></label>
+    <div class="metro-invite-actions">
+      <a id="metro-invite-telegram" href="https://t.me/PDSoft_Official" target="_blank" rel="noopener noreferrer">دیدن کانال در تلگرام</a>
+      <button type="button" id="metro-invite-dismiss" autofocus>ورود به برنامه</button>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+  const normal=(v,n)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=n?v.trim():null;
+  function validate(value) {
+    if(!value || typeof value!=='object' || typeof value.enabled!=='boolean') return null;
+    if(!value.enabled) return {enabled:false};
+    const id=normal(value.id,80), text=normal(value.text,280);
+    const actionLabel=normal(value.actionLabel,45), dismissLabel=normal(value.dismissLabel,45);
+    const href=normal(value.href,1000);
+    if(!id||!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id)||!text||!actionLabel||!dismissLabel||!href) return null;
+    let url; try{url=new URL(href);}catch{return null;}
+    if(url.protocol!=='https:'||url.username||url.password) return null;
+    const triggers=value.triggers??{};
+    if(!triggers||typeof triggers!=='object'||[triggers.onOpen,triggers.onReconnect].some(x=>x!==undefined&&typeof x!=='boolean'))return null;
+    const repeatMode=value.repeatMode??'actions';
+    if(repeatMode!=='actions'&&repeatMode!=='checkbox')return null;
+    const checkboxLabel=normal(value.checkboxLabel??'دیگر نمایش نده',45);
+    if(!checkboxLabel)return null;
+    return {enabled:true,id,text,actionLabel,dismissLabel,href:url.href,triggers:{onOpen:triggers.onOpen??true,onReconnect:triggers.onReconnect??true},repeatMode,checkboxLabel};
+  }
+  globalThis.metroAnnouncementValidate=validate;
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const dialog=document.getElementById('metro-channel-invite');
+  if(!dialog||typeof dialog.showModal!=='function')return;
+  const p=document.getElementById('metro-invite-message');
+  const anchor=document.getElementById('metro-invite-telegram');
+  const dismiss=document.getElementById('metro-invite-dismiss');
+  const optOut=document.getElementById('metro-invite-opt-out'), tick=optOut?.querySelector('input');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const prefix='pdsoft-metro:announcement:';
+  const seen=new Set(), shownThisVisit=new Set();
+  let active, checking=false, closing=false, previousFocus;
+  const feed=signal=>fetch('./announcement.json?minute='+Math.floor(Date.now()/60000),{cache:'no-store',credentials:'same-origin',signal}).then(r=>r.ok?r.json():null);
+  function wasSeen(id){try{return seen.has(id)||!!localStorage.getItem(prefix+id);}catch{return seen.has(id);}}
+  function finish(){
+    if(!active||closing)return;
+    closing=true;shownThisVisit.add(active.id);
+    if(active.repeatMode!=='checkbox'||tick?.checked){seen.add(active.id);try{localStorage.setItem(prefix+active.id,'dismissed');}catch{}}
+    const done=()=>{dialog.close();dialog.classList.remove('is-leaving');closing=false;active=null;};
+    if(reduced.matches){done();return;}
+    dialog.classList.add('is-leaving');
+    const motion=dialog.getAnimations().find(a=>a.animationName==='metro-invite-leave');
+    if(motion)motion.finished.then(done,done);else done();
+  }
+  function render(m){
+    p.replaceChildren();
+    const body=m.text.match(/^(.*?)(\S+\s+\S+)$/u);
+    if(body&&body[1]){p.append(document.createTextNode(body[1]));const last=document.createElement('span');last.className='metro-invite-last';last.textContent=body[2];p.append(last);}
+    else p.textContent=m.text;
+    if(optOut&&tick){optOut.hidden=m.repeatMode!=='checkbox';tick.checked=false;optOut.querySelector('span').textContent=m.checkboxLabel;}
+    p.dir='auto';anchor.textContent=m.actionLabel;anchor.href=m.href;dismiss.textContent=m.dismissLabel;
+  }
+  async function check(trigger='open'){
+    if(checking||active||navigator.onLine===false||document.hidden||document.getElementById('metro-required-update')?.open)return;
+    checking=true;
+    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),5000);
+    try{
+      const message=globalThis.metroAnnouncementValidate(await feed(controller.signal));
+      if(!message?.enabled||wasSeen(message.id)||shownThisVisit.has(message.id)||document.hidden||navigator.onLine===false||document.getElementById('metro-required-update')?.open)return;
+      if(trigger==='reconnect'?!message.triggers.onReconnect:!message.triggers.onOpen)return;
+      previousFocus=document.activeElement; render(message);active=message;
+      try{dialog.showModal();}catch{active=null;}
+    }catch{}finally{clearTimeout(timer);checking=false;}
+  }
+  dismiss.addEventListener('click',finish);
+  anchor.addEventListener('click',finish);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();finish();});
+  dialog.addEventListener('close',()=>{if(previousFocus instanceof HTMLElement&&previousFocus!==document.body)previousFocus.focus();});
+  addEventListener('online',()=>check('reconnect'));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+  addEventListener('metro-update-check-complete',()=>check('open'));
+  check();
+})();
+</script>
+<dialog class="metro-guide" id="metro-route-guide" aria-labelledby="metro-guide-summary" dir="rtl" lang="fa">
+  <div class="metro-guide-scroll" id="metro-guide-scroll">
+    <div class="metro-guide-wrap">
+      <header class="metro-guide-header">
+        <button class="metro-guide-back" id="metro-guide-back" type="button" aria-label="بازگشت به نقشه" autofocus><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 5 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="metro-guide-summary" id="metro-guide-summary"></div>
+      </header>
+      <ol class="metro-guide-timeline" id="metro-guide-steps"></ol>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  const el=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;};
+  function stepsFromRoute(route){
+    if(!route?.legs?.length)return [];
+    return [...route.legs.map((leg,i)=>({kind:i?'transfer':'board',station:leg.from,leg,fromLine:i?route.legs[i-1].line:null})),{kind:'exit',station:route.destId,leg:route.legs.at(-1),fromLine:null}];
+  }
+  globalThis.metroRouteGuideSteps=stepsFromRoute;
+  const guide=document.getElementById('metro-route-guide');
+  if(!guide)return;
+  const routeList=document.getElementById('metro-guide-steps'),summary=document.getElementById('metro-guide-summary'),back=document.getElementById('metro-guide-back');
+  let pushed=false, restoredFocusId='';
+  function closeGuide(){
+    if(pushed&&history.state?.metroRouteGuide){history.back();return;}
+    if(guide.open)guide.close();
+  }
+  addEventListener('popstate',()=>{if(guide.open&&!history.state?.metroRouteGuide)guide.close();pushed=false;});
+  guide.addEventListener('cancel',e=>{e.preventDefault();closeGuide();});
+  guide.addEventListener('close',()=>{pushed=false;document.getElementById(restoredFocusId)?.focus({preventScroll:true});});
+  back.addEventListener('click',closeGuide);
+  globalThis.metroOpenRouteGuide=(route,stations,lines,toFa)=>{
+    if(guide.open||!route?.legs?.length)return;
+    const fa=id=>String(stations[id]?.fa||'');
+    const highlight=name=>el('strong','metro-guide-name',name);
+    const chip=line=>{
+      const data=lines[line],e=el('span','metro-guide-chip',data.name);
+      const dot=el('span','metro-guide-color');dot.style.backgroundColor=data.color;dot.setAttribute('aria-hidden','true');e.prepend(dot);return e;
+    };
+    summary.replaceChildren(el('h2','metro-guide-endpoints',fa(route.originId)+' به '+fa(route.destId)),el('span','metro-guide-total',toFa(route.totalStops)+' ایستگاه · '+(route.transfers?toFa(route.transfers)+' تعویض خط':'بدون تعویض خط')));
+    routeList.replaceChildren(...stepsFromRoute(route).map((stage,i)=>{
+      const row=el('li','metro-guide-row'),number=el('span','metro-guide-number',toFa(i+1)),card=el('article','metro-guide-card'),sentence=el('p','metro-guide-sentence');
+      number.setAttribute('aria-hidden','true');
+      row.style.setProperty('--line-ink',lines[stage.leg.line].color);
+      const chips=el('div','metro-guide-chips');
+      if(stage.fromLine!==null){const from=chip(stage.fromLine),arrow=el('span','metro-guide-arrow','←');arrow.setAttribute('aria-hidden','true');chips.append(from,arrow);}
+      chips.append(chip(stage.leg.line));
+      card.append(chips,sentence);
+      sentence.append('در ایستگاه ',highlight(fa(stage.station)));
+      if(stage.kind==='exit')sentence.append(' پیاده شوید.');
+      else {
+        sentence.append(stage.kind==='transfer'?'، خط عوض کنید و به سمت ':' به سمت ',highlight(stage.leg.termFa),' سوار قطار شوید.');
+        const stop=el('p','metro-guide-sentence');
+        stop.append('در ایستگاه ',highlight(fa(stage.leg.to)),' از قطار پیاده شوید.');
+        card.append(stop);
+        const stopIds=stage.leg.stops.slice(1,-1);
+        if(stopIds.length){
+          const details=el('details','metro-guide-detail'),label=el('summary','', 'ایستگاه‌های بین راه ('+toFa(stopIds.length)+')'), items=el('ol','metro-guide-stations');
+          items.replaceChildren(...stopIds.map(s=>el('li','',fa(s))));details.append(label,items);card.append(details);
+        }
+      }
+      for(const line of card.querySelectorAll('.metro-guide-sentence'))if(line.textContent.length>77)line.classList.add('is-long');
+      row.append(number,card);return row;
+    }));
+    restoredFocusId=document.activeElement?.id||'btn-metro-route-guide';
+    guide.showModal();document.getElementById('metro-guide-scroll').scrollTop=0;
+    try{history.pushState({...history.state,metroRouteGuide:true},'');pushed=true;}catch{}
+  };
+})();
+</script>
+<style>
+.metro-update { width:min(calc(100vw - 36px),440px); text-align:center; padding:clamp(22px,6vw,34px); }
+.metro-update h2 { margin:0; font-size:clamp(1.2rem,5.8vw,1.62rem); font-weight:850; line-height:1.5; text-wrap:balance; }
+.metro-update p { margin:10px 0 20px; color:var(--invite-secondary); font-size:clamp(.875rem,4vw,1rem); line-height:1.75; text-wrap:balance; }
+.metro-update .metro-update-preview { margin:0 0 7px; font-size:.75rem; }
+.metro-update button { width:100%; min-height:50px; border:0; border-radius:15px; background:var(--invite-primary); color:var(--invite-action); font:inherit; font-weight:780; cursor:pointer; }
+.metro-update button:disabled { opacity:.72; cursor:wait; }
+.metro-update button:focus-visible { outline:2px solid var(--invite-primary); outline-offset:3px; }
+.metro-update #metro-update-status { margin:12px 0 0; }
+.metro-update #metro-update-status:empty { display:none; }
+</style>
+<dialog class="metro-invite metro-update" id="metro-required-update" closedby="none" aria-labelledby="metro-update-title" aria-describedby="metro-update-description" dir="rtl" lang="fa">
+    <h2 id="metro-update-title">نسخه جدید برنامه آماده است</h2>
+  <p id="metro-update-description">برای ادامه استفاده از برنامه، آن را به‌روزرسانی کنید.</p>
+  <button id="metro-update-apply" type="button" autofocus>بروزرسانی</button>
+  <p id="metro-update-status" role="status" aria-live="polite"></p>
+</dialog>
 </body>
 </html>

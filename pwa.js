@@ -1,52 +1,114 @@
 (() => {
-  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
-  const BUILD = 'tehran-metro-1.5-pwa-8', KEY = 'metro-pending-update';
-  let registration, reloading = false, offered, timer;
-  function bubble(text, action) {
-    let box = document.getElementById('metro-update-notice');
-    if (!box) { box = document.createElement('button'); box.id='metro-update-notice'; box.type='button'; box.setAttribute('aria-live','polite'); box.style.cssText='position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:99999;background:#102a43;color:#fff;border:2px solid #80e4ff;border-radius:22px;padding:16px 22px;font:inherit;font-weight:800;font-size:15px;line-height:1.8;max-width:calc(100vw - 32px);width:370px;box-shadow:0 10px 32px #0005;cursor:pointer;text-align:center;white-space:pre-line';document.body.append(box); }
-    box.textContent=text;box.disabled=false;box.onclick=action||(()=>box.remove());return box;
-  }
-  function version(worker) {
-    return new Promise((resolve,reject)=>{
-      if(!worker) return reject(Error('no worker'));
-      const channel=new MessageChannel(), timeout=setTimeout(()=>{channel.port1.close();reject(Error('timeout'));},4000);
-      channel.port1.onmessage=e=>{clearTimeout(timeout);channel.port1.close();resolve(e.data);};
-      worker.postMessage({type:'GET_VERSION'},[channel.port2]);
+  if (!navigator.serviceWorker || !isSecureContext) return;
+  const BUILD = 'tehran-metro-1.0-pwa-10';
+  const KEY = 'metro-pending-update';
+  const dialog = document.getElementById('metro-required-update');
+  const button = document.getElementById('metro-update-apply');
+  const status = document.getElementById('metro-update-status');
+  const service = navigator.serviceWorker;
+  let registration, target, reading = false, busy = false, reloading = false;
+
+  function version(worker, timeout = 1800) {
+    return new Promise(resolve => {
+      if (!worker) return resolve(null);
+      const channel = new MessageChannel();
+      const finish = value => { clearTimeout(timer); channel.port1.close(); resolve(value); };
+      const timer = setTimeout(() => finish(null), timeout);
+      channel.port1.onmessage = event => finish(event.data);
+      try { worker.postMessage({type:'GET_VERSION'}, [channel.port2]); }
+      catch { finish(null); }
     });
   }
-  function readMarker(){try{return JSON.parse(sessionStorage.getItem(KEY));}catch(_){return null;}}
-  function clearMarker(){try{sessionStorage.removeItem(KEY);}catch(_){}}
-  async function verifyApplied(){
-    const marker=readMarker();if(!marker)return;
+  const completeCheck = () => dispatchEvent(new Event('metro-update-check-complete'));
+  function pending() {
+    try { return JSON.parse(sessionStorage.getItem(KEY)); }
+    catch { return null; }
+  }
+  function clearPending() {
+    try { sessionStorage.removeItem(KEY); } catch {}
+  }
+  async function verifyArrival() {
+    const marker = pending();
+    if (!marker) return;
+    const controller = service.controller;
+    const info = await version(controller);
+    if (info?.ready && info.version === BUILD && marker.target === BUILD &&
+        document.documentElement.dataset.metroBuild === BUILD) clearPending();
+  }
+  dialog.addEventListener('cancel', event => event.preventDefault());
+  dialog.addEventListener('close', () => { if (target && !reloading && !dialog.open) dialog.showModal(); });
+  document.addEventListener('keydown', event => {
+    if (dialog.open && event.key === 'Escape') {
+      event.preventDefault(); event.stopImmediatePropagation();
+    }
+  }, true);
+  async function offerWaiting() {
+    if (reading || busy || reloading) return;
+    const worker = registration?.waiting;
+    if (!worker || target?.worker === worker) return;
+    reading = true;
     try {
-      const controller=navigator.serviceWorker.controller, info=await version(controller);
-      if(controller===navigator.serviceWorker.controller && info.ready && info.version===BUILD && marker.target===BUILD && marker.from!==BUILD){
-        clearMarker();bubble('✓ نسخهٔ جدید با موفقیت اعمال شد\nبرای بستن این پیام لمس کنید');
-      }else {clearMarker();bubble('اعمال نسخهٔ جدید تأیید نشد\nبرنامه را دوباره باز کنید');}
-    }catch(_){clearMarker();bubble('تأیید به‌روزرسانی ممکن نشد\nبرنامه را دوباره باز کنید');}
+      const info = await version(worker);
+      if (!info?.ready || !info.version || info.version === BUILD ||
+          registration.waiting !== worker || !service.controller) return;
+      target = {worker, version:info.version};
+      status.textContent = '';
+      if (!dialog.open) dialog.showModal();
+      button.focus();
+    } finally { reading = false; }
   }
-  function offerUpdate(worker){
-    if(offered===worker)return;offered=worker;
-    const retry=()=>{offered=null;offerUpdate(registration.waiting||worker);};
-    bubble('نسخهٔ جدید آماده است ✨\nبرای اعمال به‌روزرسانی اینجا لمس کنید',async()=>{
-      const box=bubble('در حال اعمال به‌روزرسانی…');box.disabled=true;
-      try{
-        const info=await version(worker);
-        if(!info.ready||!info.version||info.version===BUILD)throw Error('invalid update');
-        sessionStorage.setItem(KEY,JSON.stringify({from:BUILD,target:info.version}));
-        worker.postMessage('ACTIVATE_UPDATE');
-        timer=setTimeout(()=>{clearMarker();bubble('به‌روزرسانی انجام نشد\nبرای تلاش دوباره لمس کنید',retry);},12000);
-      }catch(_){clearMarker();bubble('به‌روزرسانی انجام نشد\nبرای تلاش دوباره لمس کنید',retry);}
+  function reload() {
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  }
+  button.addEventListener('click', async () => {
+    if (!target || busy) return;
+    const wanted = target.version;
+    busy = true; button.disabled = true; button.textContent = 'در حال بروزرسانی…'; status.textContent = '';
+    try {
+      if ((await version(service.controller))?.version === wanted) return reload();
+      const worker = registration.waiting;
+      const ready = await version(worker);
+      if (!ready?.ready || ready.version !== wanted) throw Error('New version not staged');
+      try { sessionStorage.setItem(KEY, JSON.stringify({from:BUILD,target:wanted})); } catch {}
+      worker.postMessage('ACTIVATE_UPDATE');
+      const deadline = performance.now() + 9000;
+      while (performance.now() < deadline && !reloading) {
+        const info = await version(service.controller);
+        if (info?.ready && info.version === wanted) return reload();
+        await new Promise(resolve => setTimeout(resolve, 140));
+      }
+      if (!reloading) throw Error('Activation not confirmed');
+    } catch {
+      clearPending();
+      status.textContent = 'بروزرسانی انجام نشد. دوباره تلاش کنید.';
+    } finally {
+      if (!reloading) { busy=false; button.disabled=false; button.textContent='بروزرسانی'; button.focus(); }
+    }
+  });
+  service.addEventListener('controllerchange', async () => {
+    if (!target || reloading) return;
+    const info = await version(service.controller);
+    if (info?.ready && info.version === target.version) reload();
+  });
+  const check = () => {
+    if (!registration) return;
+    offerWaiting();
+    registration.update().then(offerWaiting).catch(() => {});
+  };
+  service.register('./sw.js', {updateViaCache:'none'}).then(reg => {
+    registration = reg;
+    reg.addEventListener('updatefound', () => {
+      const worker = reg.installing;
+      if (worker) worker.addEventListener('statechange', () => {
+        if (worker.state === 'installed') setTimeout(offerWaiting, 0);
+      });
     });
-  }
-  const check=()=>registration&&registration.update().catch(()=>{});
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(timer);if(!reloading&&navigator.serviceWorker.controller){reloading=true;location.reload();}});
-  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{
-    registration=r;verifyApplied();if(r.waiting)offerUpdate(r.waiting);check();
-    r.addEventListener('updatefound',()=>{const worker=r.installing;if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)offerUpdate(worker);});});
-  }).catch(()=>{if(readMarker()){clearMarker();bubble('تأیید به‌روزرسانی ممکن نشد\nبرنامه را دوباره باز کنید');}});
-  addEventListener('online',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+    verifyArrival(); check(); completeCheck();
+  }).catch(completeCheck);
+  addEventListener('online', check);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
 })();
 (() => {
   const pane = document.getElementById('pane-settings');
