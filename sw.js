@@ -1,26 +1,43 @@
-const BUILD = 'tehran-metro-1.0-pwa-10';
+const BUILD = 'tehran-metro-1.2-pwa-11';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = 'pdsoft-metro-release:' + SCOPE.pathname + ':';
 const CACHE = CACHE_PREFIX + BUILD;
 const SCRIPT = './pwa.js?v=' + BUILD;
-const ASSETS = ['./index.html', SCRIPT, './manifest.webmanifest', './icon-v3-192.png', './icon-v3-512.png'];
+// IRANSansXVF and the channel invitation are embedded in index.html.
+const ROUTE_ASSETS = ['./route-guide.css','./route-glass.js','./route-guide.js'];
+const ASSETS = ['./index.html', SCRIPT, ...ROUTE_ASSETS.map(path=>path+'?v='+BUILD),
+  './manifest.webmanifest','./icon-v3-192.png','./icon-v3-512.png'];
 const local = path => new URL(path,SCOPE).href;
 const read = (cache,path) => cache.match(local(path));
 self.addEventListener('install', event => event.waitUntil((async () => {
-  const cache = await caches.open(CACHE);
   const responses = await Promise.all(ASSETS.map(path => fetch(local(path), {cache:'reload'})));
-  if (responses.some(r => !r.ok)) throw Error('Release assets unavailable');
+  if (responses.some(r => !r.ok || r.redirected)) throw Error('Release assets unavailable');
+  // Reject a stale shell or an HTML fallback for a missing script or style.
+  const types = ['text/html','javascript','text/css','javascript','javascript'];
+  if (types.some((type,i)=>!(responses[i].headers.get('content-type') || '').includes(type))) {
+    throw Error('Unexpected release asset type');
+  }
+  await responses[5].clone().json();
   const [html,js] = await Promise.all(responses.slice(0,2).map(r=>r.clone().text()));
   if (!html.includes('data-metro-build="'+BUILD+'"') || !js.includes("const BUILD = '"+BUILD+"'")) {
     throw Error('Mixed release assets');
   }
-  await Promise.all(ASSETS.map((path,i)=>cache.put(local(path),responses[i])));
+  if (!html.includes(SCRIPT) || ROUTE_ASSETS.some(path=>!html.includes(path))) {
+    throw Error('Incomplete release shell');
+  }
+  const cache = await caches.open(CACHE);
+  try {
+    await Promise.all(ASSETS.map((path,i)=>cache.put(local(path),responses[i])));
+  } catch (error) {
+    await caches.delete(CACHE);
+    throw error;
+  }
 })()));
 self.addEventListener('message', event => {
   if (event.data === 'ACTIVATE_UPDATE') event.waitUntil(self.skipWaiting());
   if (event.data?.type === 'GET_VERSION' && event.ports[0]) {
-    event.waitUntil(caches.open(CACHE).then(cache=>Promise.all([read(cache,'index.html'),read(cache,SCRIPT)]))
-      .then(([html,js])=>event.ports[0].postMessage({version:BUILD,ready:Boolean(html && js)}))
+    event.waitUntil(caches.open(CACHE).then(cache=>Promise.all(ASSETS.map(path=>read(cache,path))))
+      .then(files=>event.ports[0].postMessage({version:BUILD,ready:files.every(Boolean)}))
       .catch(()=>event.ports[0].postMessage({version:BUILD,ready:false})));
   }
 });
@@ -39,6 +56,8 @@ self.addEventListener('fetch',event=>{
     event.respondWith(caches.open(CACHE).then(cache=>read(cache,'index.html')).then(r=>r||fetch(event.request)));
     return;
   }
-  if(!ASSETS.some(path=>local(path)===url.href))return;
-  event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request)).then(r=>r||fetch(event.request)));
+  const asset = ASSETS.find(path=>local(path)===url.href) ||
+    ROUTE_ASSETS.find(path=>local(path)===url.href)?.concat('?v=',BUILD);
+  if (!asset) return;
+  event.respondWith(caches.open(CACHE).then(cache=>read(cache,asset)).then(r=>r||fetch(event.request)));
 });

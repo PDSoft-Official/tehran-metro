@@ -1,6 +1,6 @@
 (() => {
   if (!navigator.serviceWorker || !isSecureContext) return;
-  const BUILD = 'tehran-metro-1.0-pwa-10';
+  const BUILD = 'tehran-metro-1.2-pwa-11';
   const KEY = 'metro-pending-update';
   const dialog = document.getElementById('metro-required-update');
   const button = document.getElementById('metro-update-apply');
@@ -60,6 +60,8 @@
   function reload() {
     if (reloading) return;
     reloading = true;
+    // Snapshot only this tab, and only for a verified worker handoff.
+    try { window.metroSaveRouteForUpdate?.(); } catch {}
     location.reload();
   }
   button.addEventListener('click', async () => {
@@ -88,9 +90,12 @@
     }
   });
   service.addEventListener('controllerchange', async () => {
-    if (!target || reloading) return;
-    const info = await version(service.controller);
-    if (info?.ready && info.version === target.version) reload();
+    // Another tab may have applied the update before our dialog appeared.
+    const controller = service.controller;
+    if (!controller || reloading) return;
+    const info = await version(controller);
+    if (service.controller === controller && info?.ready && info.version &&
+        info.version !== BUILD) reload();
   });
   const check = () => {
     if (!registration) return;
@@ -134,8 +139,8 @@
   function guide() {
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     help.textContent = ios
-      ? 'در Safari، منوی اشتراک‌گذاری را باز کنید و «افزودن به صفحهٔ اصلی» را بزنید.'
-      : 'از منوی مرورگر، «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را انتخاب کنید. اگر این گزینه نیست، لینک را در Chrome یا Edge باز کنید؛ امکان نصب به مرورگر و دستگاه بستگی دارد.';
+      ? 'در Safari، منوی اشتراک‌گذاری را باز کنید و افزودن به صفحهٔ اصلی را بزنید.'
+      : 'از منوی مرورگر، نصب برنامه یا افزودن به صفحهٔ اصلی را انتخاب کنید. اگر این گزینه نیست، لینک را در Chrome یا Edge باز کنید؛ امکان نصب به مرورگر و دستگاه بستگی دارد.';
     help.hidden = false;
   }
   addEventListener('beforeinstallprompt', event => {

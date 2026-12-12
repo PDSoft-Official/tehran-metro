@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "build": "tehran-metro-1.0-pwa-10",
+  "version": "1.2",
+  "build": "tehran-metro-1.2-pwa-11",
   "dataMode": "local-estimates",
   "liveDataConnected": false
 }
