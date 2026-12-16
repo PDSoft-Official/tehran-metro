@@ -1,6 +1,6 @@
 (() => {
   if (!navigator.serviceWorker || !isSecureContext) return;
-  const BUILD = 'tehran-metro-1.2-pwa-11';
+  const BUILD = 'tehran-metro-1.2-pwa-15';
   const KEY = 'metro-pending-update';
   const dialog = document.getElementById('metro-required-update');
   const button = document.getElementById('metro-update-apply');
@@ -28,12 +28,16 @@
     try { sessionStorage.removeItem(KEY); } catch {}
   }
   async function verifyArrival() {
-    const marker = pending();
-    if (!marker) return;
     const controller = service.controller;
     const info = await version(controller);
-    if (info?.ready && info.version === BUILD && marker.target === BUILD &&
-        document.documentElement.dataset.metroBuild === BUILD) clearPending();
+    if (service.controller !== controller || !info?.ready || info.version !== BUILD ||
+        document.documentElement.dataset.metroBuild !== BUILD) return;
+    const marker = pending();
+    const selectedUpgrade = marker?.target === BUILD && typeof marker.from === 'string' && marker.from !== BUILD;
+    if (selectedUpgrade) clearPending();
+    if (selectedUpgrade || info.upgraded === true) {
+      dispatchEvent(new CustomEvent('metro-upgrade-confirmed', {detail:{build:BUILD}}));
+    }
   }
   dialog.addEventListener('cancel', event => event.preventDefault());
   dialog.addEventListener('close', () => { if (target && !reloading && !dialog.open) dialog.showModal(); });
@@ -94,8 +98,9 @@
     const controller = service.controller;
     if (!controller || reloading) return;
     const info = await version(controller);
-    if (service.controller === controller && info?.ready && info.version &&
-        info.version !== BUILD) reload();
+    if (service.controller !== controller || !info?.ready || !info.version) return;
+    if (info.version !== BUILD) reload();
+    else verifyArrival();
   });
   const check = () => {
     if (!registration) return;
